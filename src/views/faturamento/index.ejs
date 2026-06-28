@@ -1,0 +1,40 @@
+<h2>Faturamento / Relatorio Financeiro</h2>
+
+<div class="toolbar">
+  <a class="btn" href="/faturamento/novo">+ Gerar Fatura</a>
+</div>
+
+<p>
+  <strong>Total Faturado:</strong> R$ <%= totalFaturado.toFixed(2) %> &nbsp;|&nbsp;
+  <strong>Total Pago:</strong> R$ <%= totalPago.toFixed(2) %> &nbsp;|&nbsp;
+  <strong>Pendente:</strong> R$ <%= totalPendente.toFixed(2) %>
+</p>
+
+<% if (faturas.length === 0) { %>
+  <p class="empty">Nenhuma fatura emitida.</p>
+<% } else { %>
+<table>
+  <thead>
+    <tr><th>OS</th><th>Veiculo</th><th>Cliente</th><th>Valor</th><th>Pagamento</th><th>Status</th><th>Acoes</th></tr>
+  </thead>
+  <tbody>
+    <% faturas.forEach(f => { %>
+    <tr>
+      <td>OS-<%= f.os_id %></td>
+      <td><%= f.placa %></td>
+      <td><%= f.cliente_nome %></td>
+      <td>R$ <%= f.valor_total.toFixed(2) %></td>
+      <td><%= f.forma_pagamento || '-' %></td>
+      <td><span class="badge <%= f.pago ? 'badge-aprovado' : 'badge-pendente' %>"><%= f.pago ? 'Pago' : 'Pendente' %></span></td>
+      <td class="actions">
+        <% if (!f.pago) { %>
+          <form class="inline" method="POST" action="/faturamento/<%= f.id %>/pagar">
+            <button type="submit" class="btn-success">Marcar como Pago</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>

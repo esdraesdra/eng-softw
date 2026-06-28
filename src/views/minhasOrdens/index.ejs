@@ -1,0 +1,39 @@
+<h2>Minhas Ordens de Servico</h2>
+
+<% if (ordens.length === 0) { %>
+  <p class="empty">Nenhuma ordem de servico atribuida a voce no momento.</p>
+<% } else { %>
+<table>
+  <thead>
+    <tr><th>#</th><th>Veiculo</th><th>Cliente</th><th>Pedido</th><th>Status</th><th>Acoes</th></tr>
+  </thead>
+  <tbody>
+    <% ordens.forEach(os => { %>
+    <tr>
+      <td>OS-<%= os.id %></td>
+      <td><%= os.placa %> (<%= os.marca %> <%= os.modelo %>)</td>
+      <td><%= os.cliente_nome %></td>
+      <td><%= os.descricao_pedido %></td>
+      <td><span class="badge badge-<%= os.status === 'Em Andamento' ? 'andamento' : os.status.toLowerCase() %>"><%= os.status %></span></td>
+      <td class="actions">
+        <% if (os.instrucoes_trabalho) { %>
+          <em><%= os.instrucoes_trabalho %></em><br>
+        <% } %>
+        <% if (os.status === 'Aberta') { %>
+          <form class="inline" method="POST" action="/minhas-ordens/<%= os.id %>/iniciar">
+            <button type="submit">Iniciar</button>
+          </form>
+        <% } else if (os.status === 'Em Andamento') { %>
+          <form class="inline" method="POST" action="/minhas-ordens/<%= os.id %>/concluir">
+            <input type="hidden" name="confirmacao_conclusao" value="Servico finalizado pelo mecanico">
+            <button type="submit" class="btn-success">Concluir</button>
+          </form>
+        <% } else { %>
+          <span class="empty" style="padding:2px 0;border:none;background:none;display:inline;">Concluida</span>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>

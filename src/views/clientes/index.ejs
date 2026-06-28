@@ -1,0 +1,29 @@
+<h2>Clientes</h2>
+<div class="toolbar">
+  <a class="btn" href="/clientes/novo">+ Novo Cliente</a>
+</div>
+
+<% if (clientes.length === 0) { %>
+  <p class="empty">Nenhum cliente cadastrado.</p>
+<% } else { %>
+<table>
+  <thead>
+    <tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Acoes</th></tr>
+  </thead>
+  <tbody>
+    <% clientes.forEach(c => { %>
+    <tr>
+      <td><%= c.nome %></td>
+      <td><%= c.telefone || '-' %></td>
+      <td><%= c.email || '-' %></td>
+      <td class="actions">
+        <a href="/clientes/<%= c.id %>/editar">Editar</a>
+        <form class="inline" method="POST" action="/clientes/<%= c.id %>?_method=DELETE" onsubmit="return confirm('Remover cliente?');">
+          <button type="submit">Remover</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>

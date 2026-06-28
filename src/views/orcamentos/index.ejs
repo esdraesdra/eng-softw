@@ -1,0 +1,40 @@
+<h2>Orcamentos</h2>
+<div class="toolbar">
+  <a class="btn" href="/orcamentos/novo">+ Novo Orcamento</a>
+</div>
+
+<% if (orcamentos.length === 0) { %>
+  <p class="empty">Nenhum orcamento cadastrado.</p>
+<% } else { %>
+<table>
+  <thead>
+    <tr><th>Veiculo</th><th>Cliente</th><th>Pedido</th><th>Valor Estimado</th><th>Status</th><th>Acoes</th></tr>
+  </thead>
+  <tbody>
+    <% orcamentos.forEach(o => { %>
+    <tr>
+      <td><%= o.placa %> (<%= o.marca %> <%= o.modelo %>)</td>
+      <td><%= o.cliente_nome %></td>
+      <td><%= o.descricao_pedido %></td>
+      <td>R$ <%= o.valor_estimado.toFixed(2) %></td>
+      <td><span class="badge badge-<%= o.status.toLowerCase() %>"><%= o.status %></span></td>
+      <td class="actions">
+        <% if (o.status === 'Pendente') { %>
+          <form class="inline" method="POST" action="/orcamentos/<%= o.id %>/aprovar">
+            <button type="submit" class="btn-success">Aprovar</button>
+          </form>
+          <form class="inline" method="POST" action="/orcamentos/<%= o.id %>/rejeitar">
+            <button type="submit" class="btn-danger">Rejeitar</button>
+          </form>
+        <% } else if (o.status === 'Aprovado') { %>
+          <a href="/ordens-servico/novo?orcamento_id=<%= o.id %>">Gerar O.S.</a>
+        <% } %>
+        <form class="inline" method="POST" action="/orcamentos/<%= o.id %>?_method=DELETE" onsubmit="return confirm('Remover orcamento?');">
+          <button type="submit">Remover</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>

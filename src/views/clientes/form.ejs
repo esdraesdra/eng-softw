@@ -1,0 +1,14 @@
+<h2><%= cliente ? 'Editar Cliente' : 'Novo Cliente' %></h2>
+
+<form class="card" method="POST" action="<%= cliente ? '/clientes/' + cliente.id + '?_method=PUT' : '/clientes' %>">
+  <label>Nome</label>
+  <input type="text" name="nome" value="<%= cliente ? cliente.nome : '' %>" required>
+
+  <label>Telefone</label>
+  <input type="text" name="telefone" value="<%= cliente ? (cliente.telefone || '') : '' %>">
+
+  <label>Email</label>
+  <input type="email" name="email" value="<%= cliente ? (cliente.email || '') : '' %>">
+
+  <button type="submit" class="btn">Salvar</button>
+</form>

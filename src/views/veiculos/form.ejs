@@ -1,0 +1,25 @@
+<h2><%= veiculo ? 'Editar Veiculo' : 'Novo Veiculo' %></h2>
+
+<form class="card" method="POST" action="<%= veiculo ? '/veiculos/' + veiculo.id + '?_method=PUT' : '/veiculos' %>">
+  <label>Cliente</label>
+  <select name="cliente_id" required>
+    <option value="">Selecione...</option>
+    <% clientes.forEach(c => { %>
+      <option value="<%= c.id %>" <%= veiculo && veiculo.cliente_id === c.id ? 'selected' : '' %>><%= c.nome %></option>
+    <% }) %>
+  </select>
+
+  <label>Placa</label>
+  <input type="text" name="placa" value="<%= veiculo ? veiculo.placa : '' %>" required>
+
+  <label>Marca</label>
+  <input type="text" name="marca" value="<%= veiculo ? (veiculo.marca || '') : '' %>">
+
+  <label>Modelo</label>
+  <input type="text" name="modelo" value="<%= veiculo ? (veiculo.modelo || '') : '' %>">
+
+  <label>Ano</label>
+  <input type="text" name="ano" value="<%= veiculo ? (veiculo.ano || '') : '' %>">
+
+  <button type="submit" class="btn">Salvar</button>
+</form>

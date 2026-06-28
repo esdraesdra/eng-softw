@@ -1,0 +1,30 @@
+<h2>Veiculos</h2>
+<div class="toolbar">
+  <a class="btn" href="/veiculos/novo">+ Novo Veiculo</a>
+</div>
+
+<% if (veiculos.length === 0) { %>
+  <p class="empty">Nenhum veiculo cadastrado.</p>
+<% } else { %>
+<table>
+  <thead>
+    <tr><th>Placa</th><th>Marca/Modelo</th><th>Ano</th><th>Cliente</th><th>Acoes</th></tr>
+  </thead>
+  <tbody>
+    <% veiculos.forEach(v => { %>
+    <tr>
+      <td><%= v.placa %></td>
+      <td><%= v.marca %> <%= v.modelo %></td>
+      <td><%= v.ano || '-' %></td>
+      <td><%= v.cliente_nome %></td>
+      <td class="actions">
+        <a href="/veiculos/<%= v.id %>/editar">Editar</a>
+        <form class="inline" method="POST" action="/veiculos/<%= v.id %>?_method=DELETE" onsubmit="return confirm('Remover veiculo?');">
+          <button type="submit">Remover</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>

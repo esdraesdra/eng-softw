@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> - MotorTech</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon"><%- icon('cog') %></span>
+        <span class="brand-text">Motor<span class="brand-accent">Tech</span></span>
+      </div>
+
+      <nav class="nav">
+        <% if (perfil === 'administrador') { %>
+          <a href="/clientes" class="<%= currentPath && currentPath.startsWith('/clientes') ? 'active' : '' %>">
+            <span class="nav-icon"><%- icon('user') %></span> Clientes
+          </a>
+          <a href="/veiculos" class="<%= currentPath && currentPath.startsWith('/veiculos') ? 'active' : '' %>">
+            <span class="nav-icon"><%- icon('car') %></span> Veiculos
+          </a>
+          <a href="/orcamentos" class="<%= currentPath && currentPath.startsWith('/orcamentos') ? 'active' : '' %>">
+            <span class="nav-icon"><%- icon('fileText') %></span> Orcamentos
+          </a>
+          <a href="/ordens-servico" class="<%= currentPath && currentPath.startsWith('/ordens-servico') ? 'active' : '' %>">
+            <span class="nav-icon"><%- icon('wrench') %></span> Ordens de Servico
+          </a>
+          <a href="/faturamento" class="<%= currentPath && currentPath.startsWith('/faturamento') ? 'active' : '' %>">
+            <span class="nav-icon"><%- icon('dollar') %></span> Faturamento
+          </a>
+        <% } else { %>
+          <a href="/minhas-ordens" class="<%= currentPath && currentPath.startsWith('/minhas-ordens') ? 'active' : '' %>">
+            <span class="nav-icon"><%- icon('wrench') %></span> Minhas Ordens de Servico
+          </a>
+        <% } %>
+      </nav>
+
+      <div class="profile-switch">
+        <div class="profile-label">Perfil ativo</div>
+        <div class="profile-current">
+          <% if (perfil === 'mecanico' && mecanicoAtual) { %>
+            <span class="nav-icon"><%- icon('wrench') %></span> <%= mecanicoAtual.nome %>
+          <% } else { %>
+            <span class="nav-icon"><%- icon('user') %></span> Administrador
+          <% } %>
+        </div>
+        <a href="/selecionar-perfil" class="profile-switch-link">
+          <span class="nav-icon"><%- icon('swap') %></span> Trocar perfil
+        </a>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h1><%= title %></h1>
+        <% if (perfil === 'mecanico' && mecanicoAtual) { %>
+          <span class="user-tag"><%- icon('wrench') %> <%= mecanicoAtual.nome %></span>
+        <% } else if (perfil === 'administrador') { %>
+          <span class="user-tag"><%- icon('user') %> Administrador</span>
+        <% } %>
+      </header>
+      <main class="content">
+        <%- body %>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

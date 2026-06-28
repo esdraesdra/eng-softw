@@ -1,0 +1,30 @@
+<h2>Nova Ordem de Servico</h2>
+
+<% if (orcamentos.length === 0) { %>
+  <p class="empty">Nao ha orcamentos aprovados disponiveis para gerar O.S.</p>
+<% } else { %>
+<form class="card" method="POST" action="/ordens-servico">
+  <label>Orcamento Aprovado</label>
+  <select name="orcamento_id" required>
+    <option value="">Selecione...</option>
+    <% orcamentos.forEach(o => { %>
+      <option value="<%= o.id %>" <%= String(orcamentoId) === String(o.id) ? 'selected' : '' %>>
+        <%= o.placa %> - <%= o.cliente_nome %> - <%= o.descricao_pedido %> (R$ <%= o.valor_estimado.toFixed(2) %>)
+      </option>
+    <% }) %>
+  </select>
+
+  <label>Mecanico Responsavel</label>
+  <select name="mecanico_id">
+    <option value="">Nao definido</option>
+    <% mecanicos.forEach(m => { %>
+      <option value="<%= m.id %>"><%= m.nome %> (<%= m.especialidade %>)</option>
+    <% }) %>
+  </select>
+
+  <label>Instrucoes de Trabalho</label>
+  <textarea name="instrucoes_trabalho" rows="3" placeholder="Detalhes para o mecanico executar o servico"></textarea>
+
+  <button type="submit" class="btn">Criar Ordem de Servico</button>
+</form>
+<% } %>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> - MotorTech</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="gate-body">
+  <div class="gate-screen">
+    <div class="gate-logo">
+      <span class="brand-icon"><%- icon('cog') %></span>
+      <span class="brand-text">Motor<span class="brand-accent">Tech</span></span>
+    </div>
+    <p class="gate-subtitle">Selecione como deseja acessar o sistema</p>
+
+    <div class="gate-options">
+      <form method="POST" action="/perfil" class="gate-card">
+        <input type="hidden" name="perfil" value="administrador">
+        <div class="gate-card-icon"><%- icon('user') %></div>
+        <h3>Administrador</h3>
+        <p>Acesso completo: Clientes, Veiculos, Orcamentos, Ordens de Servico e Faturamento.</p>
+        <button type="submit" class="btn gate-btn">Entrar como Administrador</button>
+      </form>
+
+      <form method="POST" action="/perfil" class="gate-card">
+        <input type="hidden" name="perfil" value="mecanico">
+        <div class="gate-card-icon"><%- icon('wrench') %></div>
+        <h3>Mecanico</h3>
+        <p>Acesso restrito as suas Ordens de Servico atribuidas.</p>
+        <select name="mecanico_id" required>
+          <option value="">Selecione seu nome...</option>
+          <% mecanicos.forEach(m => { %>
+            <option value="<%= m.id %>"><%= m.nome %></option>
+          <% }) %>
+        </select>
+        <button type="submit" class="btn gate-btn">Entrar como Mecanico</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<h2>Ordens de Servico</h2>
+<div class="toolbar">
+  <a class="btn" href="/ordens-servico/novo">+ Nova Ordem de Servico</a>
+</div>
+
+<% if (ordens.length === 0) { %>
+  <p class="empty">Nenhuma ordem de servico cadastrada.</p>
+<% } else { %>
+<table>
+  <thead>
+    <tr><th>#</th><th>Veiculo</th><th>Cliente</th><th>Mecanico</th><th>Status</th><th>Acoes</th></tr>
+  </thead>
+  <tbody>
+    <% ordens.forEach(os => { %>
+    <tr>
+      <td>OS-<%= os.id %></td>
+      <td><%= os.placa %></td>
+      <td><%= os.cliente_nome %></td>
+      <td><%= os.mecanico_nome || '-' %></td>
+      <td><span class="badge badge-<%= os.status === 'Em Andamento' ? 'andamento' : os.status.toLowerCase() %>"><%= os.status %></span></td>
+      <td class="actions">
+        <% if (os.status === 'Aberta') { %>
+          <form class="inline" method="POST" action="/ordens-servico/<%= os.id %>/iniciar">
+            <button type="submit">Iniciar</button>
+          </form>
+        <% } else if (os.status === 'Em Andamento') { %>
+          <form class="inline" method="POST" action="/ordens-servico/<%= os.id %>/concluir">
+            <input type="hidden" name="confirmacao_conclusao" value="Servico finalizado pelo mecanico">
+            <button type="submit" class="btn-success">Concluir</button>
+          </form>
+        <% } else if (os.status === 'Concluida') { %>
+          <a href="/faturamento/novo?ordem_id=<%= os.id %>">Gerar Fatura</a>
+        <% } %>
+        <form class="inline" method="POST" action="/ordens-servico/<%= os.id %>?_method=DELETE" onsubmit="return confirm('Remover OS?');">
+          <button type="submit">Remover</button>
+        </form>
+      </td>
+    </tr>
+    <% }) %>
+  </tbody>
+</table>
+<% } %>

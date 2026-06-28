@@ -1,0 +1,19 @@
+{
+  "name": "erp-oficina",
+  "version": "1.0.0",
+  "description": "Prototipo de ERP para oficina mecanica - fluxo de Ordens de Servico",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-async-errors": "^3.1.1",
+    "express-ejs-layouts": "^2.5.1",
+    "method-override": "^3.0.0"
+  }
+}
